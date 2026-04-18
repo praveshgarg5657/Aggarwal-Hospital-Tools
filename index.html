@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aggarwal Hospital Business Management Tool - Manage letters and order forms efficiently">
+    <title>Aggarwal Hospital — Management Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Header / Navbar -->
+        <header class="header" id="main-header">
+            <div class="header-inner">
+                <div class="logo-group">
+                    <img src="assets/logo.jpg" alt="Aggarwal Hospital Logo" class="header-logo" id="header-logo">
+                    <div class="logo-text">
+                        <h1 class="brand-name">Aggarwal Hospital</h1>
+                        <span class="brand-tagline">Management Portal</span>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text">System Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="hero-section">
+            <div class="hero-content">
+                <!-- Welcome Message -->
+                <div class="welcome-block" id="welcome-block">
+                    <div class="welcome-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <h2 class="welcome-title">Welcome Back</h2>
+                    <p class="welcome-subtitle">What would you like to do today?</p>
+                </div>
+
+                <!-- Option Cards -->
+                <div class="cards-grid" id="cards-grid">
+                    <!-- Letter Card -->
+                    <div class="option-card" id="card-letter" onclick="navigateTo('letter')">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon-wrapper">
+                                <div class="card-icon">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                        <line x1="16" y1="13" x2="8" y2="13"/>
+                                        <line x1="16" y1="17" x2="8" y2="17"/>
+                                        <polyline points="10 9 9 9 8 9"/>
+                                    </svg>
+                                </div>
+                                <div class="card-icon-ring"></div>
+                            </div>
+                            <h3 class="card-title">Letter</h3>
+                            <p class="card-desc">Generate professional letters, appointment notices, referrals, and official correspondence</p>
+                            <div class="card-action">
+                                <span class="card-action-text">Open Module</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-shimmer"></div>
+                    </div>
+
+                    <!-- Order Form Card -->
+                    <div class="option-card" id="card-order" onclick="navigateTo('order')">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon-wrapper">
+                                <div class="card-icon">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                                        <path d="M9 14l2 2 4-4"/>
+                                    </svg>
+                                </div>
+                                <div class="card-icon-ring"></div>
+                            </div>
+                            <h3 class="card-title">Order Form</h3>
+                            <p class="card-desc">Create and manage medical supply orders, equipment requests, and purchase requisitions</p>
+                            <div class="card-action">
+                                <span class="card-action-text">Open Module</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-shimmer"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" id="main-footer">
+            <div class="footer-inner">
+                <span class="footer-text">© 2026 Aggarwal Hospital. All rights reserved.</span>
+                <span class="footer-version">v1.0.0</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Generation — Aggarwal Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dashboard-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-main);
+        }
+        
+        .header {
+            padding: 2rem 4%;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            background: var(--bg-main);
+            border: none;
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: var(--brand-dark); transition: all 0.2s;
+        }
+        .back-btn:hover { background: var(--brand-teal); color: white; transform: translateX(-4px); }
+        
+        .header h1 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--brand-dark);
+        }
+
+        .main-content {
+            padding: 4rem 4%;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="dashboard-container">
+        <header class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'" title="Back to Home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <h1>Letter Modules</h1>
+        </header>
+
+        <main class="main-content">
+            <div class="cards-grid">
+                <!-- Joining Letter Card -->
+                <div class="option-card" id="card-joining" onclick="window.location.href='joining-letter.html'">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="card-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 1.5rem;">
+                            <div class="card-icon" style="background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-teal) 100%);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="card-title" style="font-size: 1.5rem;">Joining Letter</h3>
+                        <p class="card-desc" style="font-size: 1rem;">Generate standardized hiring/joining letters</p>
+                        <div class="card-action" style="color: var(--brand-blue);">
+                            <span class="card-action-text">Create Letter</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointment Letter Card -->
+                <div class="option-card" id="card-appointment" onclick="window.location.href='appointment-letter.html'">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="card-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 1.5rem;">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                    <path d="M9 14h6"></path>
+                                    <path d="M9 10h6"></path>
+                                    <path d="M9 18h6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="card-title" style="font-size: 1.5rem;">Appointment Letter</h3>
+                        <p class="card-desc" style="font-size: 1rem;">Generate locum or permanent appointment letters</p>
+                        <div class="card-action" style="color: #10b981;">
+                            <span class="card-action-text">Create Letter</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

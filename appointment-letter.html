@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Letter — Aggarwal Hospital</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .split-layout {
+            display: flex;
+            height: 100vh;
+            background: var(--bg-main);
+            overflow: hidden;
+        }
+
+        .form-pane {
+            flex: 0 0 450px;
+            background: white;
+            padding: 2rem;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        .preview-pane {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;
+            background: #e2e8f0;
+        }
+
+        /* Form Styles */
+        .page-header {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-btn {
+            background: var(--bg-main);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--brand-dark);
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--brand-teal);
+            color: white;
+        }
+
+        .form-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--brand-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-teal);
+            box-shadow: 0 0 0 3px rgba(19, 82, 101, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-teal-light) 100%);
+            color: white;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 12px rgba(19, 82, 101, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* A4 Document Preview Styles */
+        .document-wrapper {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 2cm 2cm 2cm 2cm;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        #pdf-content {
+            font-family: 'Times New Roman', serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+        }
+
+        /* Hospital Branding Header */
+        .hospital-branding {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .hospital-branding h1 {
+            font-size: 18pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .hospital-branding p {
+            font-size: 11pt;
+            margin: 2px 0;
+            font-weight: 500;
+        }
+
+        .header-line {
+            border: none;
+            border-top: 1px solid #999;
+            margin: 10px 0 20px 0;
+        }
+
+        .doc-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .doc-title h2 {
+            font-size: 16pt;
+            margin: 0;
+        }
+
+        .recipient-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .recipient-block p {
+            margin: 0 0 4px 0;
+        }
+
+        .subject-block {
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .subject-block p {
+            margin: 0 0 2px 0;
+        }
+
+        .salutation {
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-body {
+            text-align: justify;
+        }
+
+        .letter-body p {
+            margin-bottom: 1rem;
+        }
+
+        .doc-list {
+            margin: 1rem 0 1.5rem 2rem;
+        }
+
+        .doc-list li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section {
+            margin-top: 3rem;
+        }
+
+        .footer-section p {
+            margin: 0 0 4px 0;
+            font-weight: bold;
+        }
+
+        /* Print rules */
+        @media print {
+            .split-layout { display: block; }
+            .form-pane { display: none !important; }
+            .preview-pane { padding: 0; background: none; }
+            .document-wrapper { box-shadow: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="split-layout">
+        <!-- FORM PANE -->
+        <div class="form-pane">
+            <div class="page-header">
+                <button class="back-btn" onclick="window.location.href='letter.html'" title="Back">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                </button>
+                <h2 class="form-title">Appointment Details</h2>
+            </div>
+
+            <form id="appointment-form">
+                <div class="form-group">
+                    <label class="form-label">Employee Name</label>
+                    <input type="text" id="input-doctor-name" class="form-control" placeholder="e.g. Sumit Puri">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Qualifications</label>
+                    <input type="text" id="input-qualifications" class="form-control" placeholder="e.g. MBBS, MD(Psychiatry)">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Registration No.</label>
+                    <input type="text" id="input-reg-no" class="form-control" placeholder="e.g. HN 23049">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Position / Role</label>
+                    <select id="input-position" class="form-control">
+                        <option value="Consultant Psychiatrist" selected>Consultant Psychiatrist</option>
+                        <option value="Counsellor">Counsellor</option>
+                        <option value="Staff Nurse">Staff Nurse</option>
+                        <option value="Ward Attendant">Ward Attendant</option>
+                        <option value="Safai Karamchari">Safai Karamchari</option>
+                        <option value="Security Guard">Security Guard</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="input-category" class="form-control">
+                        <option value="Locum" selected>Locum</option>
+                        <option value="Permanent">Permanent</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="group-duration">
+                    <label class="form-label">Duration/Dates (Locum only)</label>
+                    <input type="text" id="input-duration" class="form-control" placeholder="e.g. 12th of April 2026">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Effective Date</label>
+                    <input type="text" id="input-effective-date" class="form-control" placeholder="e.g. 12th April, 2026">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Letter Date</label>
+                    <input type="text" id="input-letter-date" class="form-control" placeholder="e.g. 11/04/2026">
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="downloadPDF()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download as PDF
+                </button>
+            </form>
+        </div>
+
+        <!-- PREVIEW PANE -->
+        <div class="preview-pane">
+            <div class="document-wrapper" id="pdf-wrapper">
+                <div id="pdf-content">
+                    <!-- Letterhead -->
+                    <div class="hospital-branding">
+                        <h1>AGGARWAL PSYCHIATRIC & DE-ADDICTION CENTRE</h1>
+                        <p>KAITHAL ROAD NEAR CORPORATION BANK</p>
+                        <p>CHEEKA, HARYANA</p>
+                    </div>
+                    <hr class="header-line">
+
+                    <!-- Title -->
+                    <div class="doc-title">
+                        <h2><u>Letter Of Appointment</u></h2>
+                    </div>
+
+                    <!-- Recipient Block -->
+                    <div class="recipient-block">
+                        <p>To,</p>
+                        <p><strong><span id="preview-doctor-name">Sumit Puri</span></strong></p>
+                        <p><strong>[<span id="preview-qualifications">MBBS, MD(Psychiatry)</span>]</strong></p>
+                        <p><strong>Registration No.: <span id="preview-reg-no">HN 23049</span></strong></p>
+                    </div>
+
+                    <!-- Subject and Date Section -->
+                    <div class="subject-block">
+                        <p>Subject: Appointment Letter for the Position of <span id="preview-position-subject">Consultant Psychiatrist</span> <span id="preview-category-subject">As Locum</span></p>
+                        <p>Date : <span id="preview-letter-date">11/04/2026</span></p>
+                    </div>
+
+                    <div class="salutation">
+                        <p>Dear <span id="preview-salutation-name">Sumit</span>,</p>
+                    </div>
+
+                    <div class="letter-body">
+                        <p>We are pleased to formally inform you that you have been selected and appointed for the position of <strong><span id="preview-position-body">Consultant Psychiatrist</span></strong> at <strong>Aggarwal Psychiatric and De-Addiction Centre, Cheeka</strong> <span id="preview-category-body">as Locum for 12th of April 2026</span>.</p>
+
+                        <p>After a thorough evaluation of several highly qualified candidates, the management found your credentials and professional experience to be the best fit for our organisation. We are confident that your expertise will significantly contribute to the growth and service quality of our centre.</p>
+
+                        <p>Your appointment shall be effective from <strong><span id="preview-effective-date">12th April, 2026</span></strong>.</p>
+
+                        <p>Please confirm your acceptance of this position at the earliest so that we may proceed with the necessary joining formalities and documentation.</p>
+
+                        <p>You are requested to bring the following documents on the day of joining:</p>
+
+                        <ol class="doc-list">
+                            <li>Medical Council Registration Certificate (<span id="preview-qualifications-list">MBBS, MD(Psychiatry)</span>) (if applicable)</li>
+                            <li>Identity Proof</li>
+                            <li>Latest Educational and Experience Certificates</li>
+                        </ol>
+                    </div>
+
+                    <div class="footer-section">
+                        <p>Warm regards,</p>
+                        <p>Aggarwal Psychiatric and De-Addiction Centre</p>
+                        <p>Cheeka, Haryana</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="appointment-letter.js"></script>
+</body>
+
+</html>

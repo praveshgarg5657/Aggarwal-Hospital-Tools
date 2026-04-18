@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Forms — Aggarwal Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="logo-group cursor-pointer" onclick="window.location.href='index.html'">
+                    <img src="assets/logo.jpg" alt="Aggarwal Hospital Logo" class="header-logo">
+                    <div class="logo-text">
+                        <h1 class="brand-name">Aggarwal Hospital</h1>
+                        <span class="brand-tagline">Order Forms Dashboard</span>
+                    </div>
+                </div>
+                <div class="header-badge" style="cursor: pointer" onclick="window.location.href='index.html'">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span class="badge-text" style="color: var(--brand-dark)">Back to Home</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="hero-section" style="justify-content: flex-start; margin-top: 2rem;">
+            <div class="welcome-block" style="margin-bottom: 3rem; animation: slideDown 0.8s var(--transition);">
+                <h2 class="welcome-title" style="font-size: 2.5rem;">Select Vendor</h2>
+                <p class="welcome-subtitle">Choose a vendor to prepare an official purchase order.</p>
+            </div>
+
+            <div class="cards-grid">
+                <!-- Ethicare Pharma Card -->
+                <div class="option-card" id="card-ethicare" onclick="window.location.href='ethicare-order.html'">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="card-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 1.5rem;">
+                            <div class="card-icon" style="background: linear-gradient(135deg, var(--brand-forest) 0%, var(--brand-green) 100%);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="card-title" style="font-size: 1.5rem;">Ethicare Pharmaceuticals</h3>
+                        <p class="card-desc" style="font-size: 1rem;">Generate controlled substances Purchase Order</p>
+                        <div class="card-action" style="color: var(--brand-forest);">
+                            <span class="card-action-text">Create Form</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vega Biotech Card -->
+                <div class="option-card" id="card-vega" onclick="window.location.href='vega-order.html'">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="card-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 1.5rem;">
+                            <div class="card-icon" style="background: linear-gradient(135deg, var(--brand-teal-light) 0%, var(--brand-teal) 100%);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="card-title" style="font-size: 1.5rem;">Vega Biotech</h3>
+                        <p class="card-desc" style="font-size: 1rem;">Generate controlled substances Purchase Order</p>
+                        <div class="card-action" style="color: var(--brand-forest);">
+                            <span class="card-action-text">Create Form</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mindwave Healthcare Card -->
+                <div class="option-card" id="card-mindwave" onclick="window.location.href='mindwave-order.html'">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="card-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 1.5rem;">
+                            <div class="card-icon" style="background: linear-gradient(135deg, var(--text-secondary) 0%, var(--brand-dark) 100%);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="card-title" style="font-size: 1.5rem;">Mindwave Healthcare</h3>
+                        <p class="card-desc" style="font-size: 1rem;">Generate controlled substances Purchase Order</p>
+                        <div class="card-action" style="color: var(--brand-forest);">
+                            <span class="card-action-text">Create Form</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
