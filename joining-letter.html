@@ -131,13 +131,17 @@ npm install
         .document-wrapper {
             background: white;
             width: 210mm;
-            /* A4 width */
             min-height: 297mm;
-            /* A4 height */
-            padding: 2.5cm 2.5cm 2.5cm 3.5cm;
-            /* increased left padding to mimic original document binding area */
+            padding: 2.5cm;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             position: relative;
+            box-sizing: border-box; /* Crucial for A4 width calculation */
+            margin: 0 auto;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
         }
 
         #pdf-content {
@@ -192,21 +196,16 @@ npm install
 
         /* Print rules for html2pdf */
         @media print {
-            .split-layout {
-                display: block;
-            }
-
-            .form-pane {
-                display: none !important;
-            }
-
-            .preview-pane {
-                padding: 0;
-                background: none;
-            }
-
-            .document-wrapper {
-                box-shadow: none;
+            body { background: white !important; }
+            .split-layout { display: block; overflow: visible; }
+            .form-pane { display: none !important; }
+            .preview-pane { padding: 0 !important; background: none !important; margin: 0 !important; overflow: visible; }
+            .document-wrapper { 
+                box-shadow: none !important; 
+                margin: 0 !important; 
+                padding: 2.5cm !important; 
+                width: 210mm !important;
+                min-height: 297mm !important;
             }
         }
     </style>

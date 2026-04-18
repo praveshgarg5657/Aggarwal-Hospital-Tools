@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ethicare Purchase Order — Aggarwal Hospital</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
@@ -14,12 +17,12 @@
             background: var(--bg-main);
             overflow: hidden;
         }
-        
+
         .form-pane {
             flex: 0 0 450px;
             background: white;
             padding: 2rem;
-            box-shadow: 2px 0 20px rgba(0,0,0,0.05);
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.05);
             display: flex;
             flex-direction: column;
             z-index: 10;
@@ -43,37 +46,124 @@
             align-items: center;
             gap: 1rem;
         }
+
         .back-btn {
             background: var(--bg-main);
             border: none;
-            width: 36px; height: 36px;
+            width: 36px;
+            height: 36px;
             border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; color: var(--brand-dark); transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--brand-dark);
+            transition: all 0.2s;
         }
-        .back-btn:hover { background: var(--brand-teal); color: white; }
-        
-        .form-title { font-family: var(--font-heading); font-size: 1.5rem; color: var(--brand-dark); }
-        
-        .form-group { margin-bottom: 1.5rem; }
-        .form-label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-secondary); }
+
+        .back-btn:hover {
+            background: var(--brand-teal);
+            color: white;
+        }
+
+        .form-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--brand-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
         .form-control {
-            width: 100%; padding: 0.75rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px;
-            font-family: inherit; font-size: 1rem; transition: border-color 0.2s;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
         }
-        .form-control:focus { outline: none; border-color: var(--brand-teal); box-shadow: 0 0 0 3px rgba(19, 82, 101, 0.1); }
-        
-        .items-section { border-top: 1px solid #e2e8f0; padding-top: 1.5rem; margin-top: 1rem; }
-        .items-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-        
-        .item-row { background: var(--bg-main); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
-        .row-grid { display: grid; grid-template-columns: 1fr 100px; gap: 1rem; align-items: end;}
-        
-        .btn { padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; font-size: 1rem; }
-        .btn-primary { background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-teal-light) 100%); color: white; width: 100%; display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 2rem;}
-        .btn-primary:hover { box-shadow: 0 4px 12px rgba(19, 82, 101, 0.2); transform: translateY(-2px); }
-        .btn-secondary { background: white; border: 1px solid #cbd5e1; color: var(--text-primary); font-size: 0.875rem; padding: 0.5rem 1rem;}
-        .btn-secondary:hover { background: #f8fafc; }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-teal);
+            box-shadow: 0 0 0 3px rgba(19, 82, 101, 0.1);
+        }
+
+        .items-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .items-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .item-row {
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .row-grid {
+            display: grid;
+            grid-template-columns: 1fr 100px;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-teal-light) 100%);
+            color: white;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 12px rgba(19, 82, 101, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+        }
 
         /* A4 Document Preview Styles */
         .document-wrapper {
@@ -83,52 +173,104 @@
             padding: 2.5cm;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             position: relative;
+            box-sizing: border-box; /* Crucial for A4 width calculation */
+            margin: 0 auto;
         }
-        
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
         #pdf-content {
-            font-family: 'Times New Roman', Times, serif; /* Standard formal letter font */
+            font-family: 'Times New Roman', Times, serif;
+            /* Standard formal letter font */
             font-size: 11pt;
             line-height: 1.4;
             color: #000;
         }
 
-        .letter-header { margin-top: 6rem; margin-bottom: 1.5rem; }
-        .letter-header p { margin: 0 0 0.2rem 0; }
-        
-        .letter-subject { font-weight: bold; margin-bottom: 1.5rem; }
-        
-        .letter-body { margin-bottom: 1.5rem; text-align: justify; }
-        .letter-body p { margin-bottom: 0.5rem; }
-        .letter-body p.indented { text-indent: 40px; }
-        
+        .letter-header {
+            margin-top: 6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-header p {
+            margin: 0 0 0.2rem 0;
+        }
+
+        .letter-subject {
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-body {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .letter-body p {
+            margin-bottom: 0.5rem;
+        }
+
+        .letter-body p.indented {
+            text-indent: 40px;
+        }
+
         .letter-table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 2rem;
             text-align: center;
         }
-        .letter-table th, .letter-table td {
+
+        .letter-table th,
+        .letter-table td {
             border: 1px solid #000;
             padding: 8px;
             vertical-align: middle;
         }
-        .letter-table th { font-weight: normal; }
-        
-        .undertaking-section { text-align: justify; }
-        .undertaking-title { text-align: center; margin-bottom: 1.5rem; font-weight: bold; text-decoration: underline; }
-        .undertaking-text p { margin-bottom: 1rem; }
-        
-        .signature-section { margin-top: 3rem; }
-        
+
+        .letter-table th {
+            font-weight: normal;
+        }
+
+        .undertaking-section {
+            text-align: justify;
+        }
+
+        .undertaking-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .undertaking-text p {
+            margin-bottom: 1rem;
+        }
+
+        .signature-section {
+            margin-top: 3rem;
+        }
+
         /* Print rules for html2pdf */
         @media print {
-            .split-layout { display: block; }
+            body { background: white !important; }
+            .split-layout { display: block; overflow: visible; }
             .form-pane { display: none !important; }
-            .preview-pane { padding: 0; background: none; }
-            .document-wrapper { box-shadow: none; }
+            .preview-pane { padding: 0 !important; background: none !important; margin: 0 !important; overflow: visible; }
+            .document-wrapper { 
+                box-shadow: none !important; 
+                margin: 0 !important; 
+                padding: 2.5cm !important; 
+                width: 210mm !important;
+                min-height: 297mm !important;
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="bg-particles" id="particles"></div>
 
@@ -137,44 +279,58 @@
         <div class="form-pane">
             <div class="page-header">
                 <button class="back-btn" onclick="window.location.href='order.html'" title="Back">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
                 </button>
                 <h2 class="form-title">Order Details</h2>
             </div>
-            
+
             <form id="ethicare-form">
                 <div class="form-group">
                     <label class="form-label">Reference Number</label>
                     <input type="text" id="input-ref" class="form-control" placeholder="e.g. AGG/2026/01">
                 </div>
-                
+
                 <div class="form-group">
                     <label class="form-label">Date</label>
                     <input type="date" id="input-date" class="form-control">
                 </div>
-                
+
                 <div class="items-section">
                     <div class="items-header">
                         <label class="form-label" style="margin:0;">Products</label>
                     </div>
-                    
+
                     <div id="dynamic-items">
                         <!-- Rendered by JS -->
                     </div>
-                    
-                    <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 1rem; border-style: dashed; padding: 1rem;" onclick="addCustomMedicine()">
-                        <svg width="16" height="16" style="vertical-align: middle; margin-right: 0.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+
+                    <button type="button" class="btn btn-secondary"
+                        style="width: 100%; margin-top: 1rem; border-style: dashed; padding: 1rem;"
+                        onclick="addCustomMedicine()">
+                        <svg width="16" height="16" style="vertical-align: middle; margin-right: 0.5rem;"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
                         Add Custom Medicine
                     </button>
-                    <div style="font-size: 0.7rem; color: var(--text-secondary); text-align: center; margin-top: 0.5rem;">
-                         Need to order something not on the default list? Use the button above.
+                    <div
+                        style="font-size: 0.7rem; color: var(--text-secondary); text-align: center; margin-top: 0.5rem;">
+                        Need to order something not on the default list? Use the button above.
                     </div>
                 </div>
-                
+
                 <div style="flex-grow: 1;"></div>
-                
+
                 <button type="button" class="btn btn-primary" onclick="downloadPDF()">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
                     Download as PDF
                 </button>
             </form>
@@ -185,20 +341,24 @@
             <div class="document-wrapper" id="pdf-wrapper">
                 <div id="pdf-content">
                     <div class="letter-header">
+                        <br><br><br><br>
                         <p>To,</p>
                         <p>Ethicare Pharmaceuticals Pvt. Ltd.</p>
                         <p>307 GIDC,POR Distt.Vadodar (391243)</p>
                     </div>
-                    
+
                     <div class="letter-subject">
                         <p><strong>Subject : Purchase order</strong></p>
                     </div>
-                    
+
                     <div class="letter-body">
                         <p>Dear sir,</p>
-                        <p class="indented">We hereby place a purchase order. The terms and conditions will remain the same as discussed with you telephonically. Payment for the products shall be made through cheque to your bank account or by online transfer. The name and composition of the products are given below. Please arrange the supply as early as possible.</p>
+                        <p class="indented">We hereby place a purchase order. The terms and conditions will remain the
+                            same as discussed with you telephonically. Payment for the products shall be made through
+                            cheque to your bank account or by online transfer. The name and composition of the products
+                            are given below. Please arrange the supply as early as possible.</p>
                     </div>
-                    
+
                     <table class="letter-table">
                         <thead>
                             <tr>
@@ -213,19 +373,29 @@
                             <!-- Populated by JS -->
                         </tbody>
                     </table>
-                    
+
                     <div class="undertaking-section">
                         <div class="undertaking-title">
                             <u>UNDERTAKING</u>
                         </div>
-                        
+
                         <div class="undertaking-text">
-                            <p>We hereby confirm that the products which we intend to buy from <strong>Ethicare Pharmaceuticals Pvt. Ltd.</strong>, 307 GIDC, Por, Distt. Vadodara (391243), Gujarat, India, against our Ref. No. <span id="preview-ref">________________</span> on the date <span id="preview-date">________________</span>.</p>
-                            
-                            <p>These products purchased by us will be exclusively sold to psychiatric clinics and hospitals, in addition to the designated de-addiction centers and hospitals with de-addiction facilities only, on our License Number HRY.SJE-2024/15963. We are fully aware that these products contain controlled substances as per the <strong>Narcotic Drugs and Psychotropic Substances Act, 1985</strong>, and we will keep the relevant records of sale and purchase. Also, we assure our acknowledgement in Form 6 (Consignment Note) for the receipt of the above purchase items to the supplier immediately upon receipt of the above controlled substances.</p>
+                            <p>We hereby confirm that the products which we intend to buy from <strong>Ethicare
+                                    Pharmaceuticals Pvt. Ltd.</strong>, 307 GIDC, Por, Distt. Vadodara (391243),
+                                Gujarat, India, against our Ref. No. <span id="preview-ref">________________</span> on
+                                the date <span id="preview-date">________________</span>.</p>
+
+                            <p>These products purchased by us will be exclusively sold to psychiatric clinics and
+                                hospitals, in addition to the designated de-addiction centers and hospitals with
+                                de-addiction facilities only, on our License Number HRY.SJE-2024/15963. We are fully
+                                aware that these products contain controlled substances as per the <strong>Narcotic
+                                    Drugs and Psychotropic Substances Act, 1985</strong>, and we will keep the relevant
+                                records of sale and purchase. Also, we assure our acknowledgement in Form 6 (Consignment
+                                Note) for the receipt of the above purchase items to the supplier immediately upon
+                                receipt of the above controlled substances.</p>
                         </div>
                     </div>
-                    
+
                     <div class="signature-section">
                         <p>Authorized Signatory</p>
                     </div>
@@ -235,4 +405,5 @@
     </div>
     <script src="ethicare.js"></script>
 </body>
+
 </html>

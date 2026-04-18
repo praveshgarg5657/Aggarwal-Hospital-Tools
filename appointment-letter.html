@@ -131,9 +131,16 @@
             background: white;
             width: 210mm;
             min-height: 297mm;
-            padding: 2cm 2cm 2cm 2cm;
+            padding: 2cm;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             position: relative;
+            box-sizing: border-box; /* Crucial for A4 width calculation */
+            margin: 0 auto;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
         }
 
         #pdf-content {
@@ -226,10 +233,17 @@
 
         /* Print rules */
         @media print {
-            .split-layout { display: block; }
+            body { background: white !important; }
+            .split-layout { display: block; overflow: visible; }
             .form-pane { display: none !important; }
-            .preview-pane { padding: 0; background: none; }
-            .document-wrapper { box-shadow: none; }
+            .preview-pane { padding: 0 !important; background: none !important; margin: 0 !important; overflow: visible; }
+            .document-wrapper { 
+                box-shadow: none !important; 
+                margin: 0 !important; 
+                padding: 2cm !important; 
+                width: 210mm !important;
+                min-height: 297mm !important;
+            }
         }
     </style>
 </head>
@@ -256,7 +270,8 @@
 
                 <div class="form-group">
                     <label class="form-label">Qualifications</label>
-                    <input type="text" id="input-qualifications" class="form-control" placeholder="e.g. MBBS, MD(Psychiatry)">
+                    <input type="text" id="input-qualifications" class="form-control"
+                        placeholder="e.g. MBBS, MD(Psychiatry)">
                 </div>
 
                 <div class="form-group">
@@ -291,7 +306,8 @@
 
                 <div class="form-group">
                     <label class="form-label">Effective Date</label>
-                    <input type="text" id="input-effective-date" class="form-control" placeholder="e.g. 12th April, 2026">
+                    <input type="text" id="input-effective-date" class="form-control"
+                        placeholder="e.g. 12th April, 2026">
                 </div>
 
                 <div class="form-group">
@@ -337,7 +353,9 @@
 
                     <!-- Subject and Date Section -->
                     <div class="subject-block">
-                        <p>Subject: Appointment Letter for the Position of <span id="preview-position-subject">Consultant Psychiatrist</span> <span id="preview-category-subject">As Locum</span></p>
+                        <p>Subject: Appointment Letter for the Position of <span
+                                id="preview-position-subject">Consultant Psychiatrist</span> <span
+                                id="preview-category-subject">As Locum</span></p>
                         <p>Date : <span id="preview-letter-date">11/04/2026</span></p>
                     </div>
 
@@ -346,18 +364,27 @@
                     </div>
 
                     <div class="letter-body">
-                        <p>We are pleased to formally inform you that you have been selected and appointed for the position of <strong><span id="preview-position-body">Consultant Psychiatrist</span></strong> at <strong>Aggarwal Psychiatric and De-Addiction Centre, Cheeka</strong> <span id="preview-category-body">as Locum for 12th of April 2026</span>.</p>
+                        <p>We are pleased to formally inform you that you have been selected and appointed for the
+                            position of <strong><span id="preview-position-body">Consultant Psychiatrist</span></strong>
+                            at <strong>Aggarwal Psychiatric and De-Addiction Centre, Cheeka</strong> <span
+                                id="preview-category-body">as Locum for 12th of April 2026</span>.</p>
 
-                        <p>After a thorough evaluation of several highly qualified candidates, the management found your credentials and professional experience to be the best fit for our organisation. We are confident that your expertise will significantly contribute to the growth and service quality of our centre.</p>
+                        <p>After a thorough evaluation of several highly qualified candidates, the management found your
+                            credentials and professional experience to be the best fit for our organisation. We are
+                            confident that your expertise will significantly contribute to the growth and service
+                            quality of our centre.</p>
 
-                        <p>Your appointment shall be effective from <strong><span id="preview-effective-date">12th April, 2026</span></strong>.</p>
+                        <p>Your appointment shall be effective from <strong><span id="preview-effective-date">12th
+                                    April, 2026</span></strong>.</p>
 
-                        <p>Please confirm your acceptance of this position at the earliest so that we may proceed with the necessary joining formalities and documentation.</p>
+                        <p>Please confirm your acceptance of this position at the earliest so that we may proceed with
+                            the necessary joining formalities and documentation.</p>
 
                         <p>You are requested to bring the following documents on the day of joining:</p>
 
                         <ol class="doc-list">
-                            <li>Medical Council Registration Certificate (<span id="preview-qualifications-list">MBBS, MD(Psychiatry)</span>) (if applicable)</li>
+                            <li>Medical Council Registration Certificate (<span id="preview-qualifications-list">MBBS,
+                                    MD(Psychiatry)</span>) (if applicable)</li>
                             <li>Identity Proof</li>
                             <li>Latest Educational and Experience Certificates</li>
                         </ol>
